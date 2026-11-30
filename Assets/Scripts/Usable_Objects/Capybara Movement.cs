@@ -49,8 +49,8 @@ public class CapybaraMovement : NetworkBehaviour
 
         rb.linearDamping = hasMovement ? movingDrag : stoppingDrag;
 
-        if(movingForward) rb.AddForce(transform.forward * forwardSpeed, ForceMode.Force);
-        if(movingBackward) rb.AddForce(-transform.forward * backwardSpeed, ForceMode.Force);
+        if(movingForward) rb.AddForce(-transform.forward * forwardSpeed, ForceMode.Force);
+        if(movingBackward) rb.AddForce(transform.forward * backwardSpeed, ForceMode.Force);
         if(turningLeft) rb.AddTorque(Vector3.up * leftTurnSpeed, ForceMode.VelocityChange);
         if(turningRight) rb.AddTorque(Vector3.up * rightTurnSpeed, ForceMode.VelocityChange);
     }
