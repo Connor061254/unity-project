@@ -199,4 +199,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f169c86108e72d4e80b9aa5db8bf24d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Summoner
-  capybaraPrefab: {fileID: 2873074278450009364, guid: 83392890f4738eb4bae997f18ebd82d4, type: 3}
+  ShowTopMostFoldoutHeaderGroup: 1
+  capybaraPrefab: {fileID: 5162782202856976372, guid: bf8134b48e8c682469606f3cf2553939, type: 3}
+  playerHasUsed: 0
