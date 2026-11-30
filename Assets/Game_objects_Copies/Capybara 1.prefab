@@ -260,6 +260,7 @@ MonoBehaviour:
   seatPosition: {fileID: 1219044140514241930}
   movingDrag: 10
   stoppingDrag: 200
+  dragTranstion: 2
 --- !u!114 &4540348783112022872
 MonoBehaviour:
   m_ObjectHideFlags: 0

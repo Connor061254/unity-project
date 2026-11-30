@@ -23,6 +23,8 @@ public class CapybaraMovement : NetworkBehaviour
 
     public float stoppingDrag;
 
+    public float dragTranstion;
+
 
     void Update()
     {
