@@ -1589,7 +1589,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 148006225
+  GlobalObjectIdHash: 1029230242
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1995,6 +1995,10 @@ MonoBehaviour:
       ParameterType: 4
     - name: isHoldingMediumRock
       NameHash: 1489587423
+      Synchronize: 1
+      ParameterType: 4
+    - name: isAlive
+      NameHash: 422325101
       Synchronize: 1
       ParameterType: 4
   AnimatorParametersExpanded: 0

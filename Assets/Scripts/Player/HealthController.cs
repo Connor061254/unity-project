@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Reflection;
 using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -89,12 +90,6 @@ public class HealthController : NetworkBehaviour
         // If health hits 0, trigger the local death visuals
         if (newValue <= 0 && previousValue > 0)
         {
-            if(this.TryGetComponentInChildren<Animator>(out Animator animator))
-            {
-                animator.enabled = false;
-            }
-            
-            SetRagdollState(true);
             if(TryGetComponent<PlayerController>(out PlayerController playerController) && TryGetComponent<Look>(out Look look))
             {
                 playerController.enabled = false;
@@ -111,11 +106,10 @@ public class HealthController : NetworkBehaviour
     {
         if(currentPlayerHealth.Value > 0) return;
 
-        SetRagdollState(false);
-
         if(this.TryGetComponentInChildren<Animator>(out Animator animator))
         {
             animator.enabled = true;
+            animator.SetBool("isAlive", true);
         }
        
         if(TryGetComponent<PlayerController>(out PlayerController playerController) && TryGetComponent<Look>(out Look look))
@@ -156,6 +150,13 @@ public class HealthController : NetworkBehaviour
             else
             {
                 Debug.Log("no points");
+            }
+
+            this.TryGetComponentInChildren<Animator>(out Animator animator);
+
+            if(animator != null)
+            {
+                animator.SetBool("isAlive", false);
             }
             
             getPoints.RemovePoints();
