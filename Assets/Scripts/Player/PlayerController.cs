@@ -55,6 +55,10 @@ public class PlayerController : NetworkBehaviour
         {
             return;
         }
+        if(controller == null)
+        {
+            return;
+        }
         bool inWater = waterController != null && waterController.enabled && waterController.inWater;
         isGrounded = Physics.CheckSphere(groundcheck.position, groundDistance, groundMask);
 

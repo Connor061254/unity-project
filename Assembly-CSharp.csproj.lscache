@@ -99,6 +99,7 @@ Assets/
    PlayerDataBackpack.cs
    Points.cs
    PushPhysicsObjects.cs
+   Resync Mesh.cs
    StackHats.cs
   UI/
    BillBoardUI.cs

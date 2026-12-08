@@ -141,10 +141,33 @@ public class HealthController : NetworkBehaviour
             animator.SetBool("isAlive", true);
         }
        
-        if(TryGetComponent<PlayerController>(out PlayerController playerController) && TryGetComponent<Look>(out Look look))
+        if(TryGetComponent<PlayerController>(out PlayerController playerController) && TryGetComponent<CharacterController>(out CharacterController characterController))
         {
             playerController.enabled = true;
+            characterController.enabled = true;
+        }
+
+        if(this.TryGetComponentInChildren<Look>(out Look look))
+        {
             look.enabled = true;
+        }
+
+        if(this.TryGetComponentInChildren<CameraBob>(out CameraBob cameraBob))
+        {
+            cameraBob.enabled = true;   
+        }
+
+        if(this.TryGetComponentInChildren<Rigidbody>(out Rigidbody rigidbody) && this.TryGetComponentInChildren<BoxCollider>(out  BoxCollider collider))
+        {
+            rigidbody.isKinematic = true;
+            rigidbody.useGravity = false;
+
+            collider.enabled = false;
+        }
+
+        if(this.TryGetComponentInChildren<ResyncMesh>(out ResyncMesh mesh) && TryGetComponent<CharacterController>(out CharacterController controller))
+        {
+            mesh.AlignMeshToController(controller.transform.position);
         }
 
         isDowned = false;
