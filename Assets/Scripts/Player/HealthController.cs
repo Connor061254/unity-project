@@ -42,6 +42,11 @@ public class HealthController : NetworkBehaviour
         // Anytime the server changes health, run the UpdateHealthUI function automatically.
         currentPlayerHealth.OnValueChanged += UpdateHealthAndCheckDeath;
 
+        if (this.TryGetComponentInChildren<Animator>(out Animator animator))
+        {
+            animator.SetBool("isAlive", currentPlayerHealth.Value > 0);
+        }
+
         // Only the server is allowed to set the starting values
         if (IsServer)
         {
@@ -87,13 +92,37 @@ public class HealthController : NetworkBehaviour
         healthScript.SetHealth(newValue);
         Debug.Log($"[HealthController] Health changed from {previousValue} to {newValue}");
 
+        if (this.TryGetComponentInChildren<Animator>(out Animator animator))
+        {
+            animator.SetBool("isAlive", newValue > 0);
+        }
+
         // If health hits 0, trigger the local death visuals
         if (newValue <= 0 && previousValue > 0)
         {
-            if(TryGetComponent<PlayerController>(out PlayerController playerController) && TryGetComponent<Look>(out Look look))
+            if(TryGetComponent<PlayerController>(out PlayerController playerController) && TryGetComponent<CharacterController>(out CharacterController characterController) && TryGetComponent<OfficialPickupScript>(out OfficialPickupScript officialPickupScript))
             {
                 playerController.enabled = false;
+                characterController.enabled = false;
+                officialPickupScript.enabled = false;
+            }
+
+            if(this.TryGetComponentInChildren<Look>(out Look look))
+            {
                 look.enabled = false;
+            }
+
+            if(this.TryGetComponentInChildren<CameraBob>(out CameraBob cameraBob))
+            {
+                cameraBob.enabled = false;
+            }
+
+            if(this.TryGetComponentInChildren<Rigidbody>(out Rigidbody rigidbody) && this.TryGetComponentInChildren<BoxCollider>(out  BoxCollider collider))
+            {
+                rigidbody.isKinematic = false;
+                rigidbody.useGravity = true;
+
+                collider.enabled = true;
             }
 
             isDowned = true;
@@ -128,7 +157,10 @@ public class HealthController : NetworkBehaviour
 
         this.TryGetComponentInChildren<CameraBob>(out CameraBob cameraBob);
 
-        cameraBob.TriggerDamageKick();
+        if(cameraBob != null)
+        {
+            cameraBob.TriggerDamageKick();
+        }
     }
 
     [Rpc(SendTo.Server)]
@@ -152,13 +184,6 @@ public class HealthController : NetworkBehaviour
                 Debug.Log("no points");
             }
 
-            this.TryGetComponentInChildren<Animator>(out Animator animator);
-
-            if(animator != null)
-            {
-                animator.SetBool("isAlive", false);
-            }
-            
             getPoints.RemovePoints();
         }
     }
