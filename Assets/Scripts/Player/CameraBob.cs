@@ -41,9 +41,9 @@ public class CameraBob : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       defaultPos = transform.localPosition; 
+       defaultPos = transform.localPosition;    
        defaultRot = transform.localRotation;
-       ops = transform.parent.GetComponent<OfficialPickupScript>();
+       ops = transform.root.GetComponent<OfficialPickupScript>();
     }
 
     // Update is called once per frame

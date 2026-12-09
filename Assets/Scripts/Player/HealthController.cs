@@ -26,6 +26,10 @@ public class HealthController : NetworkBehaviour
 
     public float upwardForce = 5f;
 
+    public Camera playerCamera;
+
+    public Camera deathCamera;
+
     private Coroutine flashCorountine;
     public override void OnNetworkSpawn()
     {
@@ -125,6 +129,18 @@ public class HealthController : NetworkBehaviour
                 collider.enabled = true;
             }
 
+            if(playerCamera != null) playerCamera.enabled = false;
+
+            if(deathCamera != null)
+            {
+                deathCamera.gameObject.SetActive(true);
+                Debug.Log("death camera gameobject was turned on");
+            }
+            else
+            {
+                Debug.Log("death camera is null");
+            }
+
             isDowned = true;
 
            // StartCoroutine(Respawn());
@@ -169,6 +185,12 @@ public class HealthController : NetworkBehaviour
         {
             mesh.AlignMeshToController(controller.transform.position);
         }
+
+        if(playerCamera != null) playerCamera.enabled = true;
+
+        if(deathCamera != null) deathCamera.gameObject.SetActive(true);
+
+        currentPlayerHealth.Value = 100f;
 
         isDowned = false;
     }

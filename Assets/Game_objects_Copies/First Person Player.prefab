@@ -236,7 +236,7 @@ Transform:
   m_GameObject: {fileID: 387089801516849645}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.018000126, y: 0.81100047, z: 0.027001709}
+  m_LocalPosition: {x: -0.018000124, y: 0.8110008, z: 0.027000431}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1545,11 +1545,11 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4907645124831204908}
-  - {fileID: 8424676800770003846}
   - {fileID: 4597305284723869706}
   - {fileID: 741582535770903895}
   - {fileID: 8894360400535805515}
   - {fileID: 5724616353857107470}
+  - {fileID: 3152552225510494851}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &4391535740791429150
@@ -1732,6 +1732,8 @@ MonoBehaviour:
   isDowned: 0
   outwardForce: 3
   upwardForce: 5
+  playerCamera: {fileID: 7250295545125707245}
+  deathCamera: {fileID: 2142696087425636629}
 --- !u!114 &4188589393323862529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2273,7 +2275,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af57d49e630194c4ca3379206ae8dfa2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckForRevive
+  ShowTopMostFoldoutHeaderGroup: 1
   isReviving: 0
+  teamLayerMask:
+    serializedVersion: 2
+    m_Bits: 32768
   camera: {fileID: 7250295545125707245}
   targetLayerMask:
     serializedVersion: 2
@@ -2641,13 +2647,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5026710289702217091}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.1, z: -0.044}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: -0.000000014901161}
+  m_LocalPosition: {x: 0.024999999, y: -0.07500048, z: 0.042498402}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1746905741068690866}
-  m_Father: {fileID: 6116907855491786371}
+  m_Father: {fileID: 5724616353857107470}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5726845601398656938
 MonoBehaviour:
@@ -3699,6 +3705,143 @@ Transform:
   - {fileID: 463492145341149508}
   m_Father: {fileID: 5520552272265671644}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7716040426447961769
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3152552225510494851}
+  - component: {fileID: 2142696087425636629}
+  - component: {fileID: 1988540208125755570}
+  - component: {fileID: 7547453913589668395}
+  m_Layer: 0
+  m_Name: Death Camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &3152552225510494851
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7716040426447961769}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.13940197, y: -0.6932295, z: 0.6932295, w: 0.13940197}
+  m_LocalPosition: {x: -1.15, y: 3.45, z: -0.52}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6116907855491786371}
+  m_LocalEulerAnglesHint: {x: 90, y: -157.26, z: 0}
+--- !u!20 &2142696087425636629
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7716040426447961769}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!81 &1988540208125755570
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7716040426447961769}
+  m_Enabled: 1
+--- !u!114 &7547453913589668395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7716040426447961769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 1
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &7856542197207868577
 GameObject:
   m_ObjectHideFlags: 0
@@ -4341,6 +4484,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 24b60ebe9ed511b4ab73169ff15b65bf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8701017540528471435}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 24b60ebe9ed511b4ab73169ff15b65bf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8424676800770003846}
     - targetCorrespondingSourceObject: {fileID: -3695747421060645462, guid: 24b60ebe9ed511b4ab73169ff15b65bf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1020365417373425843}
@@ -4401,8 +4547,8 @@ Rigidbody:
   m_GameObject: {fileID: 4916308544442805428}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_LinearDamping: 5.41
+  m_AngularDamping: 44.95
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}

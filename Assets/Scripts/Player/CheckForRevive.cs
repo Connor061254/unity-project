@@ -1,12 +1,15 @@
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
-public class CheckForRevive : MonoBehaviour
+public class CheckForRevive : NetworkBehaviour
 {
     public bool isReviving;
     private float reviveStartTime;
     private float timeHeld;
 
     private float reviveDuration = 4f;
+
+    public LayerMask teamLayerMask;
     public Camera camera;
 
     public LayerMask targetLayerMask;
@@ -26,11 +29,13 @@ public class CheckForRevive : MonoBehaviour
 
     public void Update()
     {
-        if(!isReviving) return;
+        if(!isReviving || !IsOwner) return;
 
         Ray ray = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         if(Physics.Raycast(ray, out RaycastHit hit, 2f, targetLayerMask))
         {
+            if(hit.transform.parent.gameObject.layer != teamLayerMask) return;
+            
             var healthController = hit.transform.GetComponentInParent<HealthController>();
 
             if(!healthController) return;

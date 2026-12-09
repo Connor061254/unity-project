@@ -9,6 +9,8 @@ public class ChampionSelectionUI : MonoBehaviour
     private FacepunchTransport transport;
     public GameObject healthUI;
     public GameObject crossHairUI;  
+
+    public Camera sceneCamera;
     
     private void Start()
     {
@@ -21,7 +23,6 @@ public class ChampionSelectionUI : MonoBehaviour
 
     private async Task HandleCharacterSelectionAsync(int championIndex)
     {
-        // Only try to start a new host lobby if we aren't already connected as a client
         if (!NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsServer)
         {
             bool success = await StartIslandAsync();
@@ -42,6 +43,12 @@ public class ChampionSelectionUI : MonoBehaviour
         
         // Hide this selection screen
         gameObject.SetActive(false);
+
+        if(sceneCamera != null)
+        {
+             sceneCamera.enabled = false;
+        }
+       
     }
 
     private void SelectChampion(int championIndex)
