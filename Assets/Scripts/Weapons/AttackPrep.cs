@@ -17,6 +17,8 @@ public class AttackPrep : NetworkBehaviour
     private TrajectoryPredictor trajectoryPredictor;
     public float baseThrowSpeed = 10f;
 
+    public Animator animator;
+
     void Start()
     {
         pickupScript = GetComponent<OfficialPickupScript>();
@@ -60,12 +62,22 @@ public class AttackPrep : NetworkBehaviour
         {
             isAiming = true;
             aimStartTime = Time.time;
+            
+            if(animator != null)
+            {
+                animator.SetBool("isThrowing", true);
+            }
         }
 
         if (context.canceled)
         {
             isAiming = false;
             powerMultiplier = 0;
+
+            if(animator != null)
+            {
+                animator.SetBool("isThrowing", false);
+            }
 
             if(trajectoryPredictor != null)
             {
@@ -80,11 +92,21 @@ public class AttackPrep : NetworkBehaviour
         {
             if (isAiming && pickupScript.currentHeldObject.GetComponent<RockWeapon>() != null)
             {
+                if(animator != null)
+                {
+                    animator.SetBool("hasThrown", true);
+                }
+
                 Throw();
             }
             else
             {
                 Melee();
+
+                if(animator != null)
+                {
+                    animator.SetBool("hasThrown", true);
+                }
 
                 if(!pickupScript.currentHeldObject) return;
 

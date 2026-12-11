@@ -52,7 +52,7 @@ public class OfficialPickupScript : NetworkBehaviour
             var itemSettings = heldObject.GetComponent<ItemPickupPosition>();
             if (itemSettings != null)
             {
-                heldObject.transform.position = holdPosition.TransformPoint(itemSettings.positionOffset);
+                heldObject.transform.position = holdPosition.position + holdPosition.TransformDirection(itemSettings.positionOffset);
                 heldObject.transform.rotation = holdPosition.rotation * Quaternion.Euler(itemSettings.rotationOffset);
             }
             else

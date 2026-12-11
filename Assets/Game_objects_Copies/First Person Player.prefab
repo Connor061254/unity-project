@@ -1865,6 +1865,7 @@ MonoBehaviour:
   isAiming: 0
   powerMultiplier: 0
   baseThrowSpeed: 10
+  animator: {fileID: 0}
 --- !u!114 &2266534665991127803
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2001,6 +2002,14 @@ MonoBehaviour:
       ParameterType: 4
     - name: isAlive
       NameHash: 422325101
+      Synchronize: 1
+      ParameterType: 4
+    - name: isThrowing
+      NameHash: -1431449236
+      Synchronize: 1
+      ParameterType: 4
+    - name: hasThrown
+      NameHash: -1226347384
       Synchronize: 1
       ParameterType: 4
   AnimatorParametersExpanded: 0
