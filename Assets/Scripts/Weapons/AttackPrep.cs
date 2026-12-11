@@ -65,6 +65,7 @@ public class AttackPrep : NetworkBehaviour
             
             if(animator != null)
             {
+                animator.SetBool("hasThrown", false);
                 animator.SetBool("isThrowing", true);
             }
         }
