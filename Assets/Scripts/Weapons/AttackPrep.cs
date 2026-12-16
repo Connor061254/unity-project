@@ -58,7 +58,7 @@ public class AttackPrep : NetworkBehaviour
 
     public void OnAim(InputAction.CallbackContext context)
     {
-        if (context.started)
+        if (context.started && pickupScript.heldObject != null)
         {
             isAiming = true;
             aimStartTime = Time.time;
@@ -104,10 +104,7 @@ public class AttackPrep : NetworkBehaviour
             {
                 Melee();
 
-                if(animator != null)
-                {
-                    animator.SetBool("hasThrown", true);
-                }
+               
 
                 if(!pickupScript.currentHeldObject) return;
 
@@ -137,7 +134,14 @@ public class AttackPrep : NetworkBehaviour
             if (weapon != null)
             {
                 weapon.Attack(gameObject);
-                nextAttackTime = Time.time + cooldown; 
+                
+                if(animator != null)
+                {
+                    animator.SetTrigger("hasAttacked");
+                }
+
+                nextAttackTime = Time.time + cooldown;  
+                
             }
         }
     }

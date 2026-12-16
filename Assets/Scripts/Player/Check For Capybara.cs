@@ -32,7 +32,6 @@ public class CheckForCapybara : NetworkBehaviour
         Ray ray = mainCamera.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
         RaycastHit hit;
 
-        // Look for a boat within 5 units
         if (Physics.Raycast(ray, out hit, 5f) && hit.transform.GetComponent<CapybaraMovement>())
         {
             var cappybara = hit.transform.GetComponent<CapybaraMovement>();

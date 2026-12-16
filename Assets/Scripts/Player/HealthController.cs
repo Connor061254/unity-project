@@ -20,6 +20,7 @@ public class HealthController : NetworkBehaviour
 
     private Collider[] ragdollColliders;
     private HealthbarUI healthScript;
+    private bool healthbarLookupErrorLogged;
     public GameObject hatPrefab;
     public bool isDowned;
     public float outwardForce = 3f;
@@ -33,13 +34,9 @@ public class HealthController : NetworkBehaviour
     private Coroutine flashCorountine;
     public override void OnNetworkSpawn()
     {
-        healthScript = FindAnyObjectByType<HealthbarUI>(FindObjectsInactive.Include);
-
-        if(healthScript != null)
+        if (TryGetHealthbar())
         {
             myHealthBar = healthScript.gameObject; 
-            healthScript.SetMaxHealth(maxPlayerHealth.Value);
-            healthScript.SetHealth(currentPlayerHealth.Value);
         }
 
         // This is the magic alarm clock! 
@@ -93,7 +90,11 @@ public class HealthController : NetworkBehaviour
     // This runs automatically whenever currentPlayerHealth.Value changes!
     private void UpdateHealthAndCheckDeath(float previousValue, float newValue)
     {
-        healthScript.SetHealth(newValue);
+        if (TryGetHealthbar())
+        {
+            healthScript.SetHealth(newValue);
+        }
+
         Debug.Log($"[HealthController] Health changed from {previousValue} to {newValue}");
 
         if (this.TryGetComponentInChildren<Animator>(out Animator animator))
@@ -147,6 +148,34 @@ public class HealthController : NetworkBehaviour
         }
     }
 
+    private bool TryGetHealthbar()
+    {
+        if (healthScript == null || healthScript.myCanvasSlider == null)
+        {
+            healthScript = FindAnyObjectByType<HealthbarUI>(FindObjectsInactive.Include);
+
+            if (healthScript != null && healthScript.myCanvasSlider != null)
+            {
+                healthScript.SetMaxHealth(maxPlayerHealth.Value);
+                healthScript.SetHealth(currentPlayerHealth.Value);
+            }
+        }
+
+        if (healthScript != null && healthScript.myCanvasSlider != null)
+        {
+            healthbarLookupErrorLogged = false;
+            return true;
+        }
+
+        if (!healthbarLookupErrorLogged)
+        {
+            Debug.LogError("[HealthController] Could not find a HealthbarUI with an assigned Slider in the active scene.", this);
+            healthbarLookupErrorLogged = true;
+        }
+
+        return false;
+    }
+
     public void Revive()
     {
         if(currentPlayerHealth.Value > 0) return;
@@ -188,7 +217,7 @@ public class HealthController : NetworkBehaviour
 
         if(playerCamera != null) playerCamera.enabled = true;
 
-        if(deathCamera != null) deathCamera.gameObject.SetActive(true);
+        if(deathCamera != null) deathCamera.gameObject.SetActive(false);
 
         currentPlayerHealth.Value = 100f;
 
