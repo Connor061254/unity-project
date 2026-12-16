@@ -90,5 +90,6 @@ public class CapybaraMovement : NetworkBehaviour
     public void StopRidingCapybara()
     {
         isRidingCapybara.Value = false;
+        player = null;
     }
 }

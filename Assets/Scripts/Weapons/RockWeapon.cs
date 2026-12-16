@@ -123,9 +123,9 @@ public class RockWeapon : NetworkBehaviour, IWeapon, IWeaponThrow
 
             Vector3 randomDirection = Random.insideUnitSphere;
 
-            rb.AddTorque(randomDirection * spinStrength, ForceMode.Impulse);
+            rb.AddTorque(randomDirection * spinStrength, ForceMode.Impulse);    
 
-            pickupScript.ClearHeldObjectOnClients(throwerObj);
+            pickupScript.ClearHeldObjectOnClients(this.NetworkObject);
 
             if (GetComponent<SpecialAbility>() != null && throwerObj.GetComponent<Identification>().type == CharacterType.BeanstalkBill)
         {

@@ -17,6 +17,8 @@ public class AttackPrep : NetworkBehaviour
     private TrajectoryPredictor trajectoryPredictor;
     public float baseThrowSpeed = 10f;
 
+    public Animator animator;
+
     void Start()
     {
         pickupScript = GetComponent<OfficialPickupScript>();
@@ -56,16 +58,27 @@ public class AttackPrep : NetworkBehaviour
 
     public void OnAim(InputAction.CallbackContext context)
     {
-        if (context.started)
+        if (context.started && pickupScript.heldObject != null)
         {
             isAiming = true;
             aimStartTime = Time.time;
+            
+            if(animator != null)
+            {
+                animator.SetBool("hasThrown", false);
+                animator.SetBool("isThrowing", true);
+            }
         }
 
         if (context.canceled)
         {
             isAiming = false;
             powerMultiplier = 0;
+
+            if(animator != null)
+            {
+                animator.SetBool("isThrowing", false);
+            }
 
             if(trajectoryPredictor != null)
             {
@@ -80,11 +93,18 @@ public class AttackPrep : NetworkBehaviour
         {
             if (isAiming && pickupScript.currentHeldObject.GetComponent<RockWeapon>() != null)
             {
+                if(animator != null)
+                {
+                    animator.SetBool("hasThrown", true);
+                }
+
                 Throw();
             }
             else
             {
                 Melee();
+
+               
 
                 if(!pickupScript.currentHeldObject) return;
 
@@ -114,7 +134,14 @@ public class AttackPrep : NetworkBehaviour
             if (weapon != null)
             {
                 weapon.Attack(gameObject);
-                nextAttackTime = Time.time + cooldown; 
+                
+                if(animator != null)
+                {
+                    animator.SetTrigger("hasAttacked");
+                }
+
+                nextAttackTime = Time.time + cooldown;  
+                
             }
         }
     }

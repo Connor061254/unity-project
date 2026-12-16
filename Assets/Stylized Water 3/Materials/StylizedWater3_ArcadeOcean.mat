@@ -14,10 +14,8 @@ Material:
   m_ValidKeywords:
   - _ADVANCED_SHADING
   - _DISTANCE_NORMALS
-  - _INTERSECTION_FOAM
   - _NORMALMAP
   - _REFRACTION
-  - _SURFACE_FOAM_SINGLE
   - _TRANSLUCENCY
   - _WAVES
   m_InvalidKeywords:
@@ -26,7 +24,6 @@ Material:
   - _DEPTH_TEX
   - _ENABLEDIRECTIONALCAUSTICS_ON
   - _FOAM
-  - _FOAMON_ON
   - _INTERSECTIONSHARP_ON
   - _RECEIVEDYNAMICEFFECTSFOAM_ON
   - _RECEIVEDYNAMICEFFECTSHEIGHT_ON
@@ -45,7 +42,7 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties: _WaveFadeDistance
+  m_LockedProperties: _ScreenSpaceReflectionsEnabled
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -190,7 +187,7 @@ Material:
     - _FoamClippingDynamic: 0
     - _FoamDistanceOn: 0
     - _FoamDistortion: 0
-    - _FoamOn: 1
+    - _FoamOn: 0
     - _FoamOpacity: 1
     - _FoamSize: 0.314
     - _FoamSpeed: -0.1
@@ -213,7 +210,7 @@ Material:
     - _IntersectionClipping: 1
     - _IntersectionDistortion: 0.44
     - _IntersectionFalloff: 0.353
-    - _IntersectionFoamOn: 1
+    - _IntersectionFoamOn: 0
     - _IntersectionLength: 1.87
     - _IntersectionRippleDist: 64
     - _IntersectionRippleSpeed: 1
