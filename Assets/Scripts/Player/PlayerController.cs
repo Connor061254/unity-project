@@ -103,6 +103,7 @@ public class PlayerController : NetworkBehaviour
         if (!inWater && Input.GetButtonDown("Jump") && isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            animator.SetTrigger("hasJumped");   
         }
         if (inWater)
         {
