@@ -9,6 +9,8 @@ public class Chest : NetworkBehaviour
 
     public GameObject Cannon;
 
+    public GameObject Horn;
+
     private GameObject objectToSpawn;
     List<GameObject> SpecialWeapon = new List<GameObject>();
     public void OpenChest()
@@ -16,6 +18,7 @@ public class Chest : NetworkBehaviour
      
         SpecialWeapon.Add(Sword);
         SpecialWeapon.Add(Cannon);
+        SpecialWeapon.Add(Horn);
 
         int randomIndex = UnityEngine.Random.Range(0, SpecialWeapon.Count);
 
