@@ -358,7 +358,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 0
+  GlobalObjectIdHash: 272064740
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -396,6 +396,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   minimumEffectiveDistance: 2
   thrownDistanceReducer: 0.3
+  spinStrength: 2
 --- !u!54 &6737012438600791077
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -437,6 +438,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
   ShowTopMostFoldoutHeaderGroup: 1
   popUpCanvas: {fileID: 8577631227716037274}
+  openCanvas: {fileID: 0}
 --- !u!114 &7197041620918965884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -568,5 +570,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 698e90f7af39c41499286788e9b52d4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BillBoardUI
-  ShowTopMostFoldoutHeaderGroup: 1
   offset: {x: 0, y: 0.3, z: 0}

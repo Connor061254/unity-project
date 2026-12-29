@@ -1,6 +1,4 @@
-using Unity.Collections.Tests.CoreCLR.TestJobs;
 using Unity.Netcode;
-using UnityEditor.Animations;
 using UnityEngine;
 
 public class PlayerColor : NetworkBehaviour

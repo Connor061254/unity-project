@@ -528,7 +528,7 @@ Library/PackageCache/com.unity.ext.nunit@0198eae3b53e/net472/unity-custom/nunit.
     Unity.Properties.SourceGenerator.dll
     Unity.SourceGenerators.dll
     Unity.UIToolkit.SourceGenerator.dll
- .vscode/extensions/visualstudiotoolsforunity.vstuc-1.3.2/Analyzers/Microsoft.Unity.Analyzers.dll
+ .vscode/extensions/visualstudiotoolsforunity.vstuc-1.3.3/Analyzers/Microsoft.Unity.Analyzers.dll
 
 [analyzerConfigFiles]
 Temp/obj/UnityEngine.TestRunner/UnityEngine.TestRunner.GeneratedMSBuildEditorConfig.editorconfig

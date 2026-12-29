@@ -7,7 +7,7 @@ public class SteamManager : MonoBehaviour
     {
         try
         {
-            SteamClient.Init(480);
+            SteamClient.Init(6010030);
             Debug.Log("Steam initialized succesfully");
         }
         catch (System.Exception e)

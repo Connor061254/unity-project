@@ -51,14 +51,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3352050088
+  GlobalObjectIdHash: 2665560862
   InScenePlacedSourceGlobalObjectIdHash: 1299295753
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -80,11 +80,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovementForBoat
   ShowTopMostFoldoutHeaderGroup: 1
   seatPosition: {fileID: 5563534531767562449}
+  firstPassangerSeat: {fileID: 0}
+  secondPassangerSeat: {fileID: 0}
   isControllingBoat:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+  player: {fileID: 0}
+  firstPassanger: {fileID: 0}
+  secondPassanger: {fileID: 0}
   rightTurnSpeed: 0.1
   leftTurnSpeed: -0.1
   forwardSpeed: 200
@@ -403,14 +408,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 322706774
+  GlobalObjectIdHash: 677823909
   InScenePlacedSourceGlobalObjectIdHash: 1299295753
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1

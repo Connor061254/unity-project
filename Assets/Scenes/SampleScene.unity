@@ -2797,7 +2797,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.551069
+      value: -0.5907773
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2805,19 +2805,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9959806
+      value: 0.99487996
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.0052621947
+      value: -0.042321883
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.087137006
+      value: 0.087040715
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.020051781
+      value: 0.029097367
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -32132,10 +32132,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15cf5bbe653ce8f4fb510bc2f0644552, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementForCapybara
+  movingForward: 0
+  movingBackward: 0
+  turningLeft: 0
+  turningRight: 0
   forwardSpeed: 0
   backwardSpeed: 0
   leftTurnSpeed: 0
   rightTurnSpeed: 0
+  rb: {fileID: 0}
 --- !u!65 &1379871710
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -46464,6 +46469,10 @@ PrefabInstance:
     - target: {fileID: 7009670355186867287, guid: 8cd4b755e7e4afa419ad5cc3c73dabe3, type: 3}
       propertyPath: m_TagString
       value: SpawnPoint
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661658033820963362, guid: 8cd4b755e7e4afa419ad5cc3c73dabe3, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8661658033820963362, guid: 8cd4b755e7e4afa419ad5cc3c73dabe3, type: 3}
       propertyPath: GlobalObjectIdHash
