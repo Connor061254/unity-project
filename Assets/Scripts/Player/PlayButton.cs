@@ -58,6 +58,8 @@ public class PlayButton : NetworkBehaviour
 
     void CreateTeams()
     {
+        if (!IsServer) return;
+
         List<ulong> allPlayers = new List<ulong>();
 
         foreach(ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
@@ -74,12 +76,11 @@ public class PlayButton : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        var player = GameObject.FindGameObjectWithTag("Player");
-        
-        var networkPlayerObject = player.GetComponent<NetworkObject>();
-        networkPlayerObject.Despawn();
-
-        NetworkManager.Singleton.SceneManager.LoadScene("matchScene", LoadSceneMode.Single);
+        SceneEventProgressStatus status = NetworkManager.Singleton.SceneManager.LoadScene(matchScene, LoadSceneMode.Single);
+        if (status != SceneEventProgressStatus.Started)
+        {
+            Debug.LogError($"Failed to start match scene load: {status}");
+        }
     }
 
 }

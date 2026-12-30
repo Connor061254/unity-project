@@ -3,19 +3,20 @@ using System.Threading.Tasks;
 using Netcode.Transports.Facepunch;
 using Steamworks;
 using Steamworks.Data;
-using Unity.Collections.Tests.CoreCLR.TestJobs;
 using Unity.Netcode;
 using UnityEngine;
 
 public class SteamInviteHandler : MonoBehaviour
 {
-
     public GameObject championSelectionUI;
     private FacepunchTransport transport;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
-        transport = NetworkManager.Singleton.GetComponent<FacepunchTransport>();
+        if (NetworkManager.Singleton != null)
+        {
+            transport = NetworkManager.Singleton.GetComponent<FacepunchTransport>();
+        }
 
         SteamFriends.OnGameLobbyJoinRequested += OnGameLobbyJoinRequested;
     }
@@ -23,44 +24,107 @@ public class SteamInviteHandler : MonoBehaviour
     private void OnDestroy()
     {
         SteamFriends.OnGameLobbyJoinRequested -= OnGameLobbyJoinRequested;
+
+        if (NetworkManager.Singleton != null)
+        {
+            NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
+        }
     }
 
     private async void OnGameLobbyJoinRequested(Lobby lobby, SteamId friendId)
     {
-        Debug.Log("Accepted invite! Shutting down local island...");
+        Debug.Log("Accepted invite! Joining friend's Steam lobby...");
 
-        NetworkManager.Singleton.Shutdown();
-
-        await Task.Delay(500);
-
-        RoomEnter joinedLobby = await lobby.Join();
-
-        if(joinedLobby != RoomEnter.Success)
+        try
         {
-            Debug.LogError("Failed to join Steam lobby");
-            return;
+            if (!SteamClient.IsValid)
+            {
+                Debug.LogError("SteamClient is not initialized yet.");
+                return;
+            }
+
+            if (!lobby.Id.IsValid)
+            {
+                Debug.LogError("Received an invalid Steam lobby ID.");
+                return;
+            }
+
+            RoomEnter joinedLobby = await lobby.Join();
+            if (this == null) return;
+
+            if (joinedLobby != RoomEnter.Success)
+            {
+                Debug.LogError($"Failed to join Steam lobby: {joinedLobby}");
+                return;
+            }
+
+            Debug.Log("Joined lobby! Shutting down local island...");
+
+            if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+            {
+                NetworkManager.Singleton.Shutdown();
+
+                while (NetworkManager.Singleton != null && NetworkManager.Singleton.ShutdownInProgress)
+                {
+                    await Task.Yield();
+                    if (this == null) return;
+                }
+            }
+
+            if (NetworkManager.Singleton == null)
+            {
+                Debug.LogError("NetworkManager.Singleton is missing after shutdown.");
+                return;
+            }
+
+            if (transport == null)
+            {
+                transport = NetworkManager.Singleton.GetComponent<FacepunchTransport>();
+            }
+
+            if (transport == null)
+            {
+                Debug.LogError("FacepunchTransport component not found on NetworkManager.");
+                return;
+            }
+
+            SteamId targetId = lobby.Owner.Id.IsValid ? lobby.Owner.Id : friendId;
+            if (!targetId.IsValid)
+            {
+                Debug.LogError("Could not determine a valid target Steam ID for the host.");
+                return;
+            }
+
+            Debug.Log($"Connecting to friend's island ({targetId})...");
+            transport.targetSteamId = targetId;
+
+            if (championSelectionUI != null)
+            {
+                NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
+                NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
+            }
+
+            NetworkManager.Singleton.StartClient();
         }
-
-        Debug.Log("Joined lobby! Connecting to friend's island...");
-
-        transport.targetSteamId = lobby.Owner.Id;
-
-        NetworkManager.Singleton.StartClient();
-
-        if (championSelectionUI != null)
+        catch (Exception ex)
         {
-            NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
+            Debug.LogException(ex);
         }
     }
 
     private void OnClientConnected(ulong clientId)
     {
+        if (NetworkManager.Singleton == null) return;
+
         if (clientId == NetworkManager.Singleton.LocalClientId)
-    {
-        Debug.Log("Connected to the host! Activating UI.");
-        championSelectionUI.SetActive(true);
-        
-        NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
-    }
+        {
+            Debug.Log("Connected to the host! Activating UI.");
+            if (championSelectionUI != null)
+            {
+                championSelectionUI.SetActive(true);
+            }
+
+            NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
+        }
     }
 }
