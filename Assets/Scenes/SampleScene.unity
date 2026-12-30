@@ -2797,7 +2797,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5907773
+      value: -0.7988014
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2805,19 +2805,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.99487996
+      value: 0.9961816
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.042321883
+      value: 0.0029831326
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.087040715
+      value: 0.08715459
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.029097367
+      value: 0.004173626
       objectReference: {fileID: 0}
     - target: {fileID: 3579506247252158949, guid: 559eb6c125b8c1343849c20760e0b741, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -32132,15 +32132,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15cf5bbe653ce8f4fb510bc2f0644552, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementForCapybara
-  movingForward: 0
-  movingBackward: 0
-  turningLeft: 0
-  turningRight: 0
-  forwardSpeed: 0
-  backwardSpeed: 0
-  leftTurnSpeed: 0
-  rightTurnSpeed: 0
-  rb: {fileID: 0}
 --- !u!65 &1379871710
 BoxCollider:
   m_ObjectHideFlags: 0

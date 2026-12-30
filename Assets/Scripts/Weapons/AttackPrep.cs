@@ -27,6 +27,8 @@ public class AttackPrep : NetworkBehaviour
 
     void Update()
     {
+        if(!IsOwner) return;
+        
         if (isAiming && pickupScript != null && pickupScript.heldObject != null)
         {
             // 1. Calculate the real-time power multiplier
