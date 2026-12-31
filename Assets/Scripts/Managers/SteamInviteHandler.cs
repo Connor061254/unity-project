@@ -43,14 +43,8 @@ public class SteamInviteHandler : MonoBehaviour
                 return;
             }
 
-            if (!lobby.Id.IsValid)
-            {
-                Debug.LogError("Received an invalid Steam lobby ID.");
-                return;
-            }
-
+            // 1. Join the Steam lobby FIRST
             RoomEnter joinedLobby = await lobby.Join();
-            if (this == null) return;
 
             if (joinedLobby != RoomEnter.Success)
             {
@@ -58,49 +52,43 @@ public class SteamInviteHandler : MonoBehaviour
                 return;
             }
 
-            Debug.Log("Joined lobby! Shutting down local island...");
+            // 2. Read lobby.Owner.Id BEFORE shutting down NetworkManager/FacepunchTransport
+            SteamId hostSteamId = lobby.Owner.Id;
+            if (!hostSteamId.IsValid && friendId.IsValid)
+            {
+                hostSteamId = friendId;
+            }
 
+            Debug.Log($"Joined lobby! Host SteamId: {hostSteamId}. Shutting down local island...");
+
+            // 3. Shut down the local host/client safely
             if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
             {
                 NetworkManager.Singleton.Shutdown();
 
-                while (NetworkManager.Singleton != null && NetworkManager.Singleton.ShutdownInProgress)
+                while (NetworkManager.Singleton.ShutdownInProgress)
                 {
                     await Task.Yield();
-                    if (this == null) return;
                 }
             }
 
-            if (NetworkManager.Singleton == null)
-            {
-                Debug.LogError("NetworkManager.Singleton is missing after shutdown.");
-                return;
-            }
-
-            if (transport == null)
+            if (transport == null && NetworkManager.Singleton != null)
             {
                 transport = NetworkManager.Singleton.GetComponent<FacepunchTransport>();
             }
 
             if (transport == null)
             {
-                Debug.LogError("FacepunchTransport component not found on NetworkManager.");
+                Debug.LogError("FacepunchTransport not found on NetworkManager.");
                 return;
             }
 
-            SteamId targetId = lobby.Owner.Id.IsValid ? lobby.Owner.Id : friendId;
-            if (!targetId.IsValid)
-            {
-                Debug.LogError("Could not determine a valid target Steam ID for the host.");
-                return;
-            }
+            Debug.Log("Connecting to friend's island...");
 
-            Debug.Log($"Connecting to friend's island ({targetId})...");
-            transport.targetSteamId = targetId;
+            transport.targetSteamId = hostSteamId;
 
             if (championSelectionUI != null)
             {
-                NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
                 NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
             }
 
@@ -111,6 +99,7 @@ public class SteamInviteHandler : MonoBehaviour
             Debug.LogException(ex);
         }
     }
+    
 
     private void OnClientConnected(ulong clientId)
     {

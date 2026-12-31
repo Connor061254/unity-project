@@ -112,6 +112,8 @@ public class InventoryManager : NetworkBehaviour
     {
         if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(newItemId, out var spawnedNetObj))
         {
+            if(spawnedNetObj.OwnerClientId != OwnerClientId) return;
+
             GameObject heldItem = spawnedNetObj.gameObject;
             var pickupScript = this.gameObject.GetComponent<OfficialPickupScript>();
 
@@ -141,13 +143,17 @@ public class InventoryManager : NetworkBehaviour
             }
             heldItem.TryGetComponent<WeaponIdentity>(out WeaponIdentity weapon);
 
-            if(weapon.weaponIdentity == weaponIdentity.mediumRock)
+            if(weapon != null)
             {
-                pickupScript.animator.SetBool("isHoldingMediumRock", true);
-            }   
+                 if(weapon.weaponIdentity == weaponIdentity.mediumRock)
+                {
+                    pickupScript.animator.SetBool("isHoldingMediumRock", true);
+                }   
 
-            pickupScript.heldObject = heldItem;
-            pickupScript.currentHeldObject = heldItem;
+                pickupScript.heldObject = heldItem;
+                pickupScript.currentHeldObject = heldItem;
+            }
+           
         }
     }
 }

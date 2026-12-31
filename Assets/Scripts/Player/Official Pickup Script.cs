@@ -42,11 +42,8 @@ public class OfficialPickupScript : NetworkBehaviour
         }
     }
 
-    // THE VIRTUAL PARENT: This glues the item to your hand every single frame!
     void LateUpdate()
     {
-        if(!IsOwner) return;
-
         if (heldObject != null && currentHeldObject != null)
         {
             var itemSettings = heldObject.GetComponent<ItemPickupPosition>();

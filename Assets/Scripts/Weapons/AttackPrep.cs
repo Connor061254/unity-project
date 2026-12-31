@@ -150,6 +150,8 @@ public class AttackPrep : NetworkBehaviour
     
     public void Throw()
     {
+        if(!IsOwner) return;
+
         var rockScript = pickupScript.heldObject.GetComponent<RockWeapon>();
 
         if (rockScript != null)
@@ -180,9 +182,8 @@ public class AttackPrep : NetworkBehaviour
                 NetworkObject netObj = GetComponent<NetworkObject>();
                 Vector3 startPosition = pickupScript.heldObject.transform.position;
                 
-                // Calculate the final velocity at the exact moment of the throw
-               Vector3 finalVelocity = CalculateThrowVelocity(powerMultiplier);
-                throwWeapon.ThrowAttack(netObj, finalVelocity);
+                Vector3 finalVelocity = CalculateThrowVelocity(powerMultiplier);
+                throwWeapon.ThrowAttack(netObj, finalVelocity, startPosition);
             }
 
             pickupScript.heldObject = null;

@@ -69,13 +69,13 @@ public class RockWeapon : NetworkBehaviour, IWeapon, IWeaponThrow
         }
     }
 
-    public void ThrowAttack(NetworkObject thrower, Vector3 Velocity)
+    public void ThrowAttack(NetworkObject thrower, Vector3 Velocity, Vector3 throwPosition)
     {   
-        PerformThrowRpc(thrower, Velocity);
+        PerformThrowRpc(thrower, Velocity, throwPosition);
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
-    private void PerformThrowRpc(NetworkObjectReference thrower, Vector3 Velocity)
+    private void PerformThrowRpc(NetworkObjectReference thrower, Vector3 Velocity, Vector3 throwPosition)
     {
         if(thrower.TryGet(out NetworkObject throwerObj))
         {
@@ -85,7 +85,7 @@ public class RockWeapon : NetworkBehaviour, IWeapon, IWeaponThrow
             var playerController = throwerObj.GetComponent<PlayerController>();
             var animator = throwerObj.GetComponentInChildren<Animator>();
 
-            //myThrowPosition = position;
+            myThrowPosition = throwPosition;
 
             pickupScript.currentHeldObject = null;
 
@@ -118,6 +118,8 @@ public class RockWeapon : NetworkBehaviour, IWeapon, IWeaponThrow
             //throwDirection.Normalize();
 
             //rb.AddForce(throwDirection * finalThrowForce, ForceMode.Impulse);
+
+            transform.position = myThrowPosition;
 
             rb.linearVelocity = Velocity;
 

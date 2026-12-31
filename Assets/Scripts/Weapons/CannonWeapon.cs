@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -24,7 +25,7 @@ public class CannonWeapon : NetworkBehaviour, IWeapon
         {
             ApplyRecoil();
         }
-       PerformShootCannonRpc();
+       PerformShootCannonRpc(firePoint.position, firePoint.rotation);
     }
 
     public void SetupWeaponOwner(KnockBack playerKockback)
@@ -49,9 +50,9 @@ public class CannonWeapon : NetworkBehaviour, IWeapon
     }
 
     [Rpc(SendTo.Server)]
-    private void PerformShootCannonRpc()
+    private void PerformShootCannonRpc(Vector3 firePosition, Quaternion fireRotation)
     {
-        GameObject newCannonball = Instantiate(cannonballPrefab, firePoint.position, firePoint.rotation);
+        GameObject newCannonball = Instantiate(cannonballPrefab, firePosition, fireRotation);
         NetworkObject netObj = newCannonball.GetComponent<NetworkObject>();
 
         if(netObj != null)
@@ -63,8 +64,7 @@ public class CannonWeapon : NetworkBehaviour, IWeapon
         
         if (ballRb != null)
         {
-            // Shoot it forward!
-            ballRb.AddForce(firePoint.forward * fireForce, ForceMode.Impulse);
+            ballRb.AddForce((fireRotation * Vector3.forward) * fireForce, ForceMode.Impulse);
         }
     }
 }
